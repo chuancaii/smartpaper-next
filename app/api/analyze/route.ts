@@ -1,9 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { auth } from '@clerk/nextjs/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
 // POST /api/analyze
 export async function POST(request: NextRequest) {
   try {
+    // 1. 检查用户是否登录
+    const { userId } = await auth();
+    
+    if (!userId) {
+      return NextResponse.json(
+        { error: '请先登录' },
+        { status: 401 }
+      );
+    }
+
     // 从请求体获取 PDF 文本内容
     const body = await request.json();
     const { pdfText, prompt } = body;

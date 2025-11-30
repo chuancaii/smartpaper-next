@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
+import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/nextjs';
 import { extractReferencesFromPdf, searchReferenceOnline } from '@/services/geminiService';
 import { ReferenceItem, SearchResult, AppState } from '@/types';
 import Button from '@/components/Button';
@@ -101,11 +102,35 @@ export default function Home() {
             </div>
             <h1 className="text-xl font-bold text-slate-800 tracking-tight">智能文献助手</h1>
           </div>
-          {appState !== AppState.UPLOAD && (
-            <Button variant="outline" onClick={resetApp} className="text-sm py-1.5 px-3">
-              重新上传
-            </Button>
-          )}
+          
+          {/* Right side actions */}
+          <div className="flex items-center gap-3">
+            {appState !== AppState.UPLOAD && (
+              <Button variant="outline" onClick={resetApp} className="text-sm py-1.5 px-3">
+                重新上传
+              </Button>
+            )}
+            
+            {/* Auth Section */}
+            <div className="flex items-center gap-3 border-l border-slate-200 pl-3">
+              <SignedOut>
+                <SignInButton mode="modal">
+                  <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors duration-150 shadow-sm hover:shadow-md">
+                    登录
+                  </button>
+                </SignInButton>
+              </SignedOut>
+              <SignedIn>
+                <UserButton 
+                  appearance={{
+                    elements: {
+                      avatarBox: "w-9 h-9"
+                    }
+                  }}
+                />
+              </SignedIn>
+            </div>
+          </div>
         </div>
       </header>
 
